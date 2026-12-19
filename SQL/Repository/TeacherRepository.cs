@@ -77,7 +77,17 @@ namespace SQL.Repository
             return rowsAffected;
         }
 
-      
+         public int DeleteTeacher(int id)
+        {
+            using var connection = new SqlConnection(connectionString);
+            var query = "DELETE FROM Teachers WHERE Id=@Id";
+            using var command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@Id", id);
+            connection.Open();
+            int rowsAffected = command.ExecuteNonQuery();
+            Console.WriteLine($"{rowsAffected} row(s) deleted.");
+            return rowsAffected;
+        }
 
         private Teacher MapTeacher(SqlDataReader reader)
         {

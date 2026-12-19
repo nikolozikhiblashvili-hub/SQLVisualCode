@@ -40,6 +40,11 @@ namespace SQL
             //int finalId = int.Parse(Console.ReadLine());
             //var student=studentRepositroy.GetById(finalId);
             //Console.WriteLine(student);
+
+            //delete
+            Console.WriteLine("Enter the Id of the student you want to delete:");
+            int deleteId = int.Parse(Console.ReadLine());
+            StudentRepository.DeleteStudent(deleteId);
             */
 
 
@@ -70,7 +75,14 @@ namespace SQL
             var student = subjectRepository.GetById(finalId);
             Console.WriteLine(student);
 
+
+            //delete
+            Console.WriteLine("Enter the Id of the subject you want to delete:");
+            int deleteId = int.Parse(Console.ReadLine());
+            SubjectRepository.DeleteSubject(deleteId);
             */
+
+            /// TEACHER MENU
 
             TeacherRepository TeacherRepository = new TeacherRepository();
 
@@ -99,6 +111,10 @@ namespace SQL
             var Teacher = TeacherRepository.GetById(finalId);
             Console.WriteLine(Teacher);
 
+            //delete
+            Console.WriteLine("Enter the Id of the teacher you want to delete:");
+            int deleteId = int.Parse(Console.ReadLine());
+            TeacherRepository.DeleteTeacher(deleteId);
         }
     }
 }

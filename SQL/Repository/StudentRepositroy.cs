@@ -77,6 +77,18 @@ namespace SQL.Repository
             Console.WriteLine($"{rowsAffected} row(s) inserted.");
             return rowsAffected;
         }
+
+        public int DeleteStudent(int id)
+        {
+            using var connection = new SqlConnection(connectionString);
+            var query = "DELETE FROM Students WHERE Id=@Id";
+            using var command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@Id", id);
+            connection.Open();
+            int rowsAffected = command.ExecuteNonQuery();
+            Console.WriteLine($"{rowsAffected} row(s) deleted.");
+            return rowsAffected;
+        }
         private Student MapStudent(SqlDataReader reader)
         {
             Student st = new();
